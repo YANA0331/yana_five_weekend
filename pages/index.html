@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <title>index</title>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+  <%- include('./layout/header'); -%>
+    <main class="bg-light py-4 py-md-5 flex-grow-1">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="list-group rounded-3" id="list-tab" role="tablist">
+              <div class="list-group-item py-md-5 py-4 px-4 text-md-center">
+                <div class="d-flex d-md-block">
+                  <div class="me-3 me-md-0 user-avatar-indxe"><img class="mb-2" src="/assets/images/avatar.png"
+                      alt="avatar" width="64" height="64"></div>
+                  <div class="flex-grow-1">
+                    <h4 class="mb-2 text-break">Josh</h4>
+                    <p class="mb-2 text-secondary small text-break">helloworld@gmail.com</p>
+                    <span class="badge text-bg-success fw-normal fs-7 px-2 py-1 lh-base">已驗證</span>
+                  </div>
+                </div>
+              </div>
+              <a class="list-group-item list-group-item-action active" id="list-home-list" data-bs-toggle="list"
+                href="#list-home" role="tab" aria-controls="list-home">
+                <i class="bi bi-person me-2 me-md-1"></i>個人資料</a>
+              <a class="list-group-item list-group-item-action" id="list-profile-list" data-bs-toggle="list"
+                href="#list-profile" role="tab" aria-controls="list-profile"><i
+                  class="bi bi-laptop me-2 me-md-1"></i>我上架的 AI
+                工具</a>
+              <a class="list-group-item list-group-item-action" id="list-messages-list" data-bs-toggle="list"
+                href="#list-messages" role="tab" aria-controls="list-messages"><i
+                  class="bi bi-list-ul me-2 me-md-1"></i>我訂閱的 AI
+                工具</a>
+            </div>
+          </div>
+          <div class="col-md-9">
+            <div class="tab-content" id="nav-tabContent">
+              <div class="tab-pane fade show active" id="list-home" role="tabpanel" aria-labelledby="list-home-list">
+                <form>
+                  <div class="bg-white p-4 p-md-5 rounded-3 mb-4 mt-4 mt-md-0">
+                    <h4 class="mb-3">基本資料</h4>
+                    <div class="row g-4">
+                      <div class="col-md-6 ">
+                        <label for="name" class="form-label">姓名<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" value="Josh" readonly required>
+                      </div>
+                      <div class="col-md-6 ">
+                        <label for="nickname" class="form-label">暱稱</label>
+                        <input type="text" class="form-control" id="nickname" name="nickname" placeholder="請輸入你的暱稱">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="birthday" class="form-label">
+                          生日<span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control" id="birthday" name="birthday" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="email" class="form-label">
+                          聯絡信箱 <span class="text-danger">*</span>
+                        </label>
+                        <input type="email" class="form-control" id="email" name="email" value="helloworld@gmail.com"
+                          readonly required>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="phone" class="form-label">
+                          聯絡電話 <span class="text-danger">*</span>
+                        </label>
+                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="0912345678"
+                          required>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-white p-4 p-md-5 rounded-3">
+                    <h4 class="mb-2">通知設定</h4>
+                    <p class="mb-3 small text-secondary">通知將寄送到 helloworld@gmail.com ，如需變更，請至頁面上方的基本資料修改聯絡信箱</p>
+                    <div class="mb-4">
+                      <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="tool-feedback" name="notifications[]"
+                          value="tool_feedback">
+                        <label class="form-check-label" for="tool-feedback">
+                          工具評價與回饋
+                        </label>
+                      </div>
+                      <p class="text-secondary small">
+                        即時掌握使用者留下的評價和回饋
+                      </p>
+                    </div>
+                    <div class="mb-4">
+                      <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="ai-news" name="notifications[]"
+                          value="ai_news">
+                        <label class="form-check-label" for="ai-news">
+                          AI 趨勢與最新工具
+                        </label>
+                      </div>
+                      <p class="text-secondary small">
+                        推薦適合你的新 AI 工具
+                      </p>
+                    </div>
+                    <div class="mb-4">
+                      <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="tool-updates" name="notifications[]"
+                          value="tool_updates">
+                        <label class="form-check-label" for="tool-updates">
+                          工具功能更新
+                        </label>
+                      </div>
+                      <p class="text-secondary small">
+                        當你訂閱的 AI 工具有新功能或重要更新時，我們會寄信通知你
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end mt-4">
+                    <button type="submit" class="btn btn-primary px-4 py-2">
+                      儲存
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <div class="tab-pane fade" id="list-profile" role="tabpanel"
+                aria-labelledby="list-profile-list">
+                <div class="bg-white p-4 p-md-5 rounded-3 mb-4 mt-4 mt-md-0">
+                  <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h4>我上架的 AI 工具</h4>
+                    <a href="#" class="btn btn-primary px-4">上架工具</a>
+                  </div>
+                  <div class="overflow-x-auto text-nowrap">
+                    <table class="table align-middle tool-table">
+                      <thead class="border-bottom border-dark">
+                        <tr>
+                          <th scope="col">工具名稱</th>
+                          <th scope="col">工具類型</th>
+                          <th scope="col">訂閱人數</th>
+                          <th scope="col">狀態</th>
+                          <th scope="col">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td scope="row">AutoTasker</td>
+                          <td>生產力工具</td>
+                          <td>38</td>
+                          <td>
+                            <span class="badge text-bg-success fw-normal fs-7 px-2 py-1 lh-base">已上架</span>
+                          </td>
+                          <td>
+                            <a href="#" class="link-primary">查看訂閱用戶</a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td scope="row">PromptCraft</td>
+                          <td>內容生成</td>
+                          <td>0</td>
+                          <td>
+                            <span class="badge text-bg-warning fw-normal fs-7 px-2 py-1 lh-base">審核中</span>
+                          </td>
+                          <td>
+                            <a href="#" class="link-primary">查看訂閱用戶</a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td scope="row">SEO Radar</td>
+                          <td>資料分析</td>
+                          <td>125</td>
+                          <td>
+                            <span class="badge text-bg-warning fw-normal fs-7 px-2 py-1 lh-base">審核中</span>
+                          </td>
+                          <td>
+                            <a href="#" class="link-primary">查看訂閱用戶</a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="list-messages" role="tabpanel" aria-labelledby="list-messages-list">...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </main>
+
+
+    <%- include('./layout/footer'); -%>
+
+      <script type="module" src="../main.js"></script>
+</body>
+
+</html>

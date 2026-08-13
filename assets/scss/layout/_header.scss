@@ -1,0 +1,55 @@
+.navbar-search-collapse {
+  z-index: 1;
+  padding: 12px 15.5px;
+  background-color: $gray-100;
+  top: 101%;
+  border-bottom: 1px solid $gray-300;
+}
+
+@media (min-width: 992px) {
+  .navbar-search-collapse {
+    padding: 0;
+    background-color: unset;
+    border: none;
+    width: 300px;
+  }
+}
+
+.offcanvas {
+  --bs-offcanvas-width: 80%;
+}
+
+.tool-table {
+  min-width: 600px;
+}
+
+.expolre-dropdown-menu {
+  display: block;
+  border: none;
+
+  li>a {
+    padding: 8px 16px;
+  }
+
+  li:not(:last-child) {
+    a {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+
+
+@media (min-width: 992px) {
+  .expolre-dropdown-menu {}
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+  }
+
+}
